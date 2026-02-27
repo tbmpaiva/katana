@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KATANA SGPS — Equipas saudáveis. Empresas que crescem.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --preto: #1A1A1A;
+    --verde: #2D5A3D;
+    --verde-claro: #4A7C59;
+    --verde-luz: #7ECB9A; /* uso exclusivo sobre fundos escuros — contraste WCAG AA */
+    --branco: #F8F8F6;
+    --cinzento: #4A4A4A;
+    --bege: #F2EDE4;
+    --bege-escuro: #E8E0D4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--branco);
+    color: var(--preto);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(248,248,246,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45,90,61,0.12);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--preto);
+    text-decoration: none;
+  }
+
+  .nav-logo-img {
+    height: 44px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .footer-logo-img {
+    height: 56px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+
+  .nav-logo span { color: var(--verde); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cinzento);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--verde); }
+
+  .nav-cta {
+    background: var(--verde);
+    color: var(--branco) !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--preto) !important; color: var(--branco) !important; }
+
+  /* ── HAMBURGER MOBILE ── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--preto);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+  }
+
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav-mobile {
+    display: none;
+    position: fixed;
+    top: 60px; left: 0; right: 0;
+    background: rgba(248,248,246,0.98);
+    backdrop-filter: blur(16px);
+    z-index: 99;
+    padding: 1.5rem 2rem 2rem;
+    border-bottom: 1px solid rgba(45,90,61,0.12);
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav-mobile.open { display: flex; }
+
+  .nav-mobile a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cinzento);
+    text-decoration: none;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--bege-escuro);
+    transition: color 0.2s;
+  }
+
+  .nav-mobile a:last-child {
+    border-bottom: none;
+    background: var(--verde);
+    color: var(--branco);
+    text-align: center;
+    padding: 1rem;
+    margin-top: 1rem;
+    border-radius: 2px;
+  }
+
+  .nav-mobile a:hover { color: var(--verde); }
+  .nav-mobile a:last-child:hover { color: var(--branco); background: var(--preto); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--preto);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: -1px; top: 0; bottom: 0;
+    width: 60px;
+    background: var(--preto);
+    clip-path: polygon(0 0, 100% 15%, 100% 85%, 0 100%);
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--verde-luz);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 4.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--branco);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--verde-luz);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(248,248,246,0.65);
+    max-width: 440px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--verde);
+    color: var(--branco);
+    padding: 1rem 2.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border-radius: 2px;
+  }
+
+  .btn-primary:hover { background: var(--verde-claro); transform: translateY(-2px); }
+
+  .btn-ghost {
+    color: rgba(248,248,246,0.6);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--branco); }
+  .btn-ghost::after { content: '↓'; }
+
+  .hero-right {
+    background: var(--bege);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 5rem;
+    position: relative;
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+
+  .stat-item {
+    border-left: 3px solid var(--verde);
+    padding-left: 1.5rem;
+  }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 600;
+    color: var(--preto);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--cinzento);
+    line-height: 1.5;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    background: var(--verde);
+    color: var(--branco);
+    padding: 1.2rem;
+    border-radius: 50%;
+    width: 110px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    animation: rotate 20s linear infinite;
+  }
+
+  @keyframes rotate { to { transform: rotate(360deg); } }
+
+  /* ── STRIP ── */
+  .strip {
+    background: var(--verde);
+    padding: 1.2rem 4rem;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    overflow: hidden;
+  }
+
+  .strip-item {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(248,248,246,0.9);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .strip-item::before { content: '✦'; color: rgba(248,248,246,0.5); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 4rem; }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--preto);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--verde); }
+
+  .section-body {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--cinzento);
+    max-width: 580px;
+  }
+
+  /* ── PROBLEMA ── */
+  .problema {
+    background: var(--branco);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .problema-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .prob-card {
+    background: var(--bege);
+    padding: 2rem 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+
+  .prob-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--verde);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+    transform-origin: bottom;
+  }
+
+  .prob-card:hover { background: var(--bege-escuro); }
+  .prob-card:hover::before { transform: scaleY(1); }
+
+  .prob-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .prob-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    color: var(--preto);
+  }
+
+  .prob-desc {
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--cinzento);
+  }
+
+  /* ── ALERTA LEGAL ── */
+  .alerta-legal {
+    background: var(--preto);
+    padding: 5rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .alerta-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 8vw, 7rem);
+    font-weight: 700;
+    color: var(--verde-luz);
+    line-height: 1;
+  }
+
+  .alerta-euro { font-size: clamp(2rem, 4vw, 3.5rem); vertical-align: top; margin-top: 0.5rem; display: inline-block; }
+
+  .alerta-content .section-title { color: var(--branco); }
+  .alerta-content .section-title em { color: var(--verde-luz); }
+  .alerta-content .section-label { color: var(--verde-luz); }
+  .alerta-content .section-body { color: rgba(248,248,246,0.6); max-width: 100%; }
+
+  .alerta-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .alerta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(248,248,246,0.75);
+    line-height: 1.6;
+  }
+
+  .alerta-item::before {
+    content: '→';
+    color: var(--verde-luz);
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  /* ── SOLUÇÃO ── */
+  .solucao {
+    background: var(--bege);
+    padding: 7rem 4rem;
+  }
+
+  .solucao-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 4rem;
+  }
+
+  .planos {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .plano-card {
+    background: var(--branco);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 4px solid var(--bege-escuro);
+  }
+
+  .plano-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(26,26,26,0.1);
+  }
+
+  .plano-card.destaque {
+    background: var(--verde);
+    border-top: 4px solid var(--verde-claro);
+  }
+
+  .plano-badge {
+    position: absolute;
+    top: -1px; right: 1.5rem;
+    background: var(--verde-claro);
+    color: var(--branco);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+  }
+
+  .plano-nome {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 0.8rem;
+  }
+
+  .plano-card.destaque .plano-nome { color: rgba(248,248,246,0.7); }
+
+  .plano-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--preto);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .plano-card.destaque .plano-titulo { color: var(--branco); }
+
+  .plano-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--cinzento);
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--bege-escuro);
+  }
+
+  .plano-card.destaque .plano-desc { color: rgba(248,248,246,0.65); border-bottom-color: rgba(248,248,246,0.15); }
+
+  .plano-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .plano-items li {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--cinzento);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    line-height: 1.5;
+  }
+
+  .plano-items li::before {
+    content: '✓';
+    color: var(--verde);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .plano-card.destaque .plano-items li { color: rgba(248,248,246,0.75); }
+  .plano-card.destaque .plano-items li::before { color: rgba(248,248,246,0.9); }
+
+  .plano-preco {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--bege-escuro);
+  }
+
+  .plano-card.destaque .plano-preco { border-top-color: rgba(248,248,246,0.15); }
+
+  .preco-valor {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--preto);
+    line-height: 1;
+  }
+
+  .plano-card.destaque .preco-valor { color: var(--branco); }
+
+  .preco-periodo {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--cinzento);
+  }
+
+  .plano-card.destaque .preco-periodo { color: rgba(248,248,246,0.55); }
+
+  .preco-nota {
+    font-size: 0.75rem;
+    color: var(--cinzento);
+    margin-top: 0.3rem;
+  }
+
+  .plano-card.destaque .preco-nota { color: rgba(248,248,246,0.5); }
+
+  /* ── TABELA PREÇÁRIO ── */
+  .precario {
+    background: var(--branco);
+    padding: 7rem 4rem;
+  }
+
+  .tabela-wrap {
+    overflow-x: auto;
+    margin-top: 3rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .table-section-header {
+    background: var(--preto);
+    color: var(--branco);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 1rem 1.5rem;
+    text-align: left;
+  }
+
+  thead th {
+    background: var(--verde);
+    color: var(--branco);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 1rem 1.5rem;
+    text-align: left;
+  }
+
+  thead th:not(:first-child) { text-align: center; }
+
+  tbody td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--bege-escuro);
+    color: var(--cinzento);
+    font-weight: 300;
+  }
+
+  tbody tr:nth-child(even) td { background: var(--bege); }
+
+  tbody td:not(:first-child) {
+    text-align: center;
+    font-weight: 500;
+    color: var(--preto);
+  }
+
+  tbody td.sub { color: var(--verde); font-weight: 600; }
+
+  .table-gap { height: 2rem; }
+
+  /* ── TESTEMUNHOS ── */
+  .testemunhos {
+    background: var(--preto);
+    padding: 7rem 4rem;
+  }
+
+  .testemunhos .section-title { color: var(--branco); }
+  .testemunhos .section-title em { color: var(--verde-luz); }
+  .testemunhos .section-label { color: var(--verde-luz); }
+
+  .testemunhos-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 4rem;
+  }
+
+  .testemunhos-header .section-body { color: rgba(248,248,246,0.55); }
+
+  .testemunhos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .test-card {
+    background: rgba(248,248,246,0.04);
+    border: 1px solid rgba(248,248,246,0.08);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+
+  .test-card:hover {
+    border-color: rgba(45,90,61,0.4);
+    background: rgba(45,90,61,0.06);
+  }
+
+  .test-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.7;
+    color: rgba(248,248,246,0.8);
+    margin-bottom: 2rem;
+  }
+
+  .test-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .test-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--verde);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--branco);
+    flex-shrink: 0;
+  }
+
+  .test-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--branco);
+    margin-bottom: 0.2rem;
+  }
+
+  .test-role {
+    font-size: 0.78rem;
+    font-weight: 300;
+    color: rgba(248,248,246,0.45);
+  }
+
+  /* ── PROCESSO ── */
+  .processo {
+    background: var(--bege);
+    padding: 7rem 4rem;
+  }
+
+  .processo-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .processo-steps::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    left: calc(100%/6);
+    right: calc(100%/6);
+    height: 1px;
+    background: var(--verde);
+    opacity: 0.3;
+  }
+
+  .step {
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--verde);
+    opacity: 0.25;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .step-dot {
+    width: 14px;
+    height: 14px;
+    background: var(--verde);
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    border: 3px solid var(--bege);
+    box-shadow: 0 0 0 2px var(--verde);
+  }
+
+  .step-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--preto);
+    margin-bottom: 0.8rem;
+  }
+
+  .step-desc {
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--cinzento);
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    background: var(--verde);
+    padding: 7rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .cta-final .section-label { color: rgba(248,248,246,0.85); }
+  .cta-final .section-title { color: var(--branco); }
+  .cta-final .section-title em { color: var(--branco); font-style: italic; opacity: 0.85; }
+  .cta-final .section-body { color: rgba(248,248,246,0.65); }
+
+  .cta-form {
+    background: var(--branco);
+    padding: 3rem;
+    border-radius: 2px;
+  }
+
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--preto);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-subtitle {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: var(--cinzento);
+    margin-bottom: 2rem;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cinzento);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: var(--bege);
+    border: 1px solid var(--bege-escuro);
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--preto);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus { border-color: var(--verde); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--verde);
+    color: var(--branco);
+    padding: 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    border-radius: 2px;
+    margin-top: 1.5rem;
+    transition: background 0.2s;
+  }
+
+  .form-submit:hover { background: var(--preto); }
+
+  .form-nota {
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: var(--cinzento);
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--preto);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(248,248,246,0.06);
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: rgba(248,248,246,0.25);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    section { padding: 5rem 2rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 8rem 2rem 4rem; }
+    .hero-left::after { display: none; }
+    .hero-right { padding: 4rem 2rem; }
+    .hero-stats { flex-direction: row; flex-wrap: wrap; gap: 2rem; }
+    .problema { grid-template-columns: 1fr; }
+    .alerta-legal { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 2rem; }
+    .solucao-header { grid-template-columns: 1fr; gap: 2rem; }
+    .planos { grid-template-columns: 1fr; }
+    .testemunhos-header { grid-template-columns: 1fr; }
+    .testemunhos-grid { grid-template-columns: 1fr; }
+    .processo-steps { grid-template-columns: 1fr; }
+    .processo-steps::before { display: none; }
+    .cta-final { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><img src="data:image/png;base64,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" alt="KATANA SGPS" class="nav-logo-img"></a>
+  <ul class="nav-links">
+    <li><a href="#problema">O Problema</a></li>
+    <li><a href="#solucao">A Solução</a></li>
+    <li><a href="#precario">Preçário</a></li>
+    <li><a href="#testemunhos">Clientes</a></li>
+    <li><a href="#contacto" class="nav-cta">Falar connosco</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile" id="navMobile">
+  <a href="#problema" class="nav-mobile-link">O Problema</a>
+  <a href="#solucao" class="nav-mobile-link">A Solução</a>
+  <a href="#precario" class="nav-mobile-link">Preçário</a>
+  <a href="#testemunhos" class="nav-mobile-link">Clientes</a>
+  <a href="#contacto" class="nav-mobile-link">Falar connosco</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Bem-estar empresarial — Higiene e segurança no trabalho</p>
+    <h1 class="hero-title">
+      Equipas<br><em>saudáveis.</em><br>Empresas<br>que crescem.
+    </h1>
+    <p class="hero-subtitle">
+      O maior ativo da sua empresa não está no balanço. Está nos 47 colaboradores que chegam todos os dias e dão o melhor deles. A KATANA existe para que nunca tenha de escolher entre gerir o negócio e cuidar das pessoas que o fazem funcionar.
+    </p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">Pedir diagnóstico gratuito</a>
+      <a href="#solucao" class="btn-ghost">Ver a solução</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">20%</div>
+        <div class="stat-label">da massa salarial anual perdida<br>em absentismo evitável</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">120k€</div>
+        <div class="stat-label">de coima máxima por infração<br>às normas de HST em Portugal</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">+37%</div>
+        <div class="stat-label">de aumento de produtividade em equipas com programas de bem-estar ativos<br><span style="font-size:0.75rem; opacity:0.6">Gallup State of the Global Workplace, 2023</span></div>
+      </div>
+    </div>
+    <div class="hero-badge">Parceiro<br>Mistolabs<br>HST</div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item">Conformidade Legal HST</div>
+  <div class="strip-item">Reabilitação Visual</div>
+  <div class="strip-item">Aconselhamento Nutricional</div>
+  <div class="strip-item">Ergonomia Profissional</div>
+  <div class="strip-item">Programa Tudo Quanto Baste</div>
+  <div class="strip-item">Newsletter KATANA LEGAL</div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="problema" id="problema">
+  <div class="reveal">
+    <p class="section-label">O diagnóstico</p>
+    <h2 class="section-title">O custo oculto de<br>ignorar o <em>bem-estar</em></h2>
+    <p class="section-body">
+      A maioria dos gestores portugueses sabe que os colaboradores são o ativo mais importante da empresa. Poucos sabem quanto custa, em concreto, não cuidar deles. Os números são mais pesados do que parecem.
+    </p>
+  </div>
+  <div class="problema-cards reveal">
+    <div class="prob-card">
+      <div class="prob-icon">👁</div>
+      <div class="prob-title">Fadiga visual não tratada</div>
+      <div class="prob-desc">Reduz a concentração em até 30% e aumenta a taxa de erros operacionais. A maioria dos colaboradores nunca fez uma avaliação visual no contexto do trabalho.</div>
+    </div>
+    <div class="prob-card">
+      <div class="prob-icon">🍽</div>
+      <div class="prob-title">Nutrição inadequada</div>
+      <div class="prob-desc">Impacta diretamente a energia e o foco ao longo do dia. Os picos de baixa produtividade a meio da manhã e a meio da tarde têm uma causa — e uma solução.</div>
+    </div>
+    <div class="prob-card">
+      <div class="prob-icon">🪑</div>
+      <div class="prob-title">Ergonomia deficiente</div>
+      <div class="prob-desc">A principal causa de baixa médica em Portugal. Lesões musculoesqueléticas que se desenvolvem silenciosamente durante meses antes de se tornarem uma ausência de semanas.</div>
+    </div>
+    <div class="prob-card">
+      <div class="prob-icon">⚖️</div>
+      <div class="prob-title">Incumprimento legal em HST</div>
+      <div class="prob-desc">Muitas empresas vivem em incumprimento sem saber. As inspeções são cada vez mais frequentes e as consequências vão além da coima — incluem a suspensão de atividade.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ALERTA LEGAL -->
+<div class="alerta-legal">
+  <div class="reveal">
+    <div class="alerta-number"><span class="alerta-euro">€</span>120<br>mil</div>
+  </div>
+  <div class="alerta-content reveal">
+    <p class="section-label">O risco que ninguém fala abertamente</p>
+    <h2 class="section-title" style="color: var(--branco);">Incumprir a lei<br>tem um <em>preço</em> concreto</h2>
+    <p class="section-body">As obrigações em matéria de Higiene, Segurança e Saúde no Trabalho são cada vez mais exigentes. As consequências do incumprimento vão muito além de uma coima.</p>
+    <div class="alerta-items">
+      <div class="alerta-item">Coimas até 120.000€ por infração grave às normas de HST</div>
+      <div class="alerta-item">Suspensão obrigatória de atividade até regularização da situação</div>
+      <div class="alerta-item">Responsabilidade civil em caso de acidente de trabalho por negligência</div>
+      <div class="alerta-item">Dano reputacional irreparável junto de clientes, parceiros e potenciais colaboradores</div>
+    </div>
+  </div>
+</div>
+
+<!-- SOLUÇÃO -->
+<section class="solucao" id="solucao">
+  <div class="solucao-header">
+    <div class="reveal">
+      <p class="section-label">A nossa solução</p>
+      <h2 class="section-title">Precisão no cuidado.<br><em>Força</em> nos resultados.</h2>
+    </div>
+    <div class="reveal">
+      <p class="section-body">
+        Uma intervenção estruturada ao longo de 12 meses: os nossos consultores vão à empresa do cliente, fazem um diagnóstico completo e implementam um plano de melhoria acompanhado do início ao fim. Sem burocracia. Com resultados mensuráveis.
+      </p>
+      <p class="section-body" style="margin-top:1rem">
+        Em matéria de Higiene e Segurança no Trabalho, a KATANA trabalha em parceria exclusiva com a <strong>Mistolabs</strong> — especialistas certificados em HST com mais de 15 anos de experiência em auditoria e conformidade legal. Esta não é uma decisão de conveniência: é uma decisão de excelência. Preferimos ser os melhores no que fazemos e trabalhar com os melhores no que não fazemos, em vez de ser mediocres em tudo. O cliente beneficia de uma equipa integrada, com uma única linha de contacto e responsabilidade total do lado da KATANA.
+      </p>
+    </div>
+  </div>
+
+  <div class="planos">
+    <!-- BASE -->
+    <div class="plano-card reveal">
+      <div class="plano-nome">Plano Base</div>
+      <div class="plano-titulo">Programa anual de bem-estar</div>
+      <div class="plano-desc">Diagnóstico completo e implementação de melhorias no ambiente de trabalho, saúde visual e nutricional das suas equipas.</div>
+      <ul class="plano-items">
+        <li>Avaliação de iluminação e ergonomia</li>
+        <li>Avaliação da equidade visual</li>
+        <li>Avaliação e aconselhamento nutricional</li>
+        <li>Programa Tudo Quanto Baste</li>
+        <li>6 sessões de reabilitação visual por colaborador</li>
+        <li>Acompanhamento de implementação durante 12 meses</li>
+      </ul>
+      <div class="plano-preco">
+        <div class="preco-valor">750€</div>
+        <div class="preco-periodo">/mês · até 50 colaboradores</div>
+        <div class="preco-nota">A partir de 1.100€/mês até 100 colaboradores</div>
+      </div>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="plano-card destaque reveal">
+      <div class="plano-badge">Mais popular</div>
+      <div class="plano-nome">Plano Premium</div>
+      <div class="plano-titulo">Bem-estar + conformidade legal total</div>
+      <div class="plano-desc">O Plano Base cuida das pessoas. O Plano Premium cuida das pessoas <em>e</em> protege a empresa. A diferença de valor está no risco que elimina: uma única coima por incumprimento de HST pode custar mais do que um ano inteiro deste plano. A conformidade legal deixa de ser uma preocupação para passar a ser uma certeza — com certificação e relatório de auditoria incluídos.</div>
+      <ul class="plano-items">
+        <li>Tudo o que está incluído no Plano Base</li>
+        <li>Avaliação completa das condições de HST</li>
+        <li>Formação da equipa responsável pela higiene</li>
+        <li>Pacote de produtos de limpeza profissional Mistolabs</li>
+        <li>Certificação de conformidade legal</li>
+        <li>Relatório anual para auditoria</li>
+      </ul>
+      <div class="plano-preco">
+        <div class="preco-valor" style="color:var(--branco)">1.100€</div>
+        <div class="preco-periodo">/mês · até 50 colaboradores</div>
+        <div class="preco-nota">A partir de 1.500€/mês até 100 colaboradores</div>
+      </div>
+    </div>
+
+    <!-- SUBSCRIÇÃO -->
+    <div class="plano-card reveal">
+      <div class="plano-nome">Plano de Subscrição</div>
+      <div class="plano-titulo">Continuidade e proteção permanente</div>
+      <div class="plano-desc">Para quem já completou o programa anual ou quer começar a proteger-se enquanto avalia o passo seguinte.</div>
+      <ul class="plano-items">
+        <li>3 sessões de consultadoria online por ano</li>
+        <li>1 reavaliação anual das condições de trabalho</li>
+        <li>5% de desconto em produtos Mistolabs</li>
+        <li>Newsletter KATANA LEGAL mensal</li>
+        <li>Alertas de alterações legislativas em HST</li>
+        <li>Acesso prioritário à equipa de consultores</li>
+      </ul>
+      <div class="plano-preco">
+        <div class="preco-valor">100€</div>
+        <div class="preco-periodo">/mês · qualquer dimensão</div>
+        <div class="preco-nota">Pode ser adquirido de forma independente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREÇÁRIO COMPLETO -->
+<section class="precario" id="precario">
+  <div class="reveal">
+    <p class="section-label">Preçário completo</p>
+    <h2 class="section-title">Transparência<br>desde o <em>primeiro momento</em></h2>
+    <p class="section-body">Sem custos escondidos, sem surpresas. Empresas com mais de 101 colaboradores beneficiam de proposta personalizada.</p>
+  </div>
+  <div class="tabela-wrap reveal">
+    <table>
+      <tr><td colspan="4" class="table-section-header">Indústrias de Prestação de Serviços</td></tr>
+      <thead>
+        <tr>
+          <th>Dimensão da empresa</th>
+          <th>Plano Base</th>
+          <th>Plano Premium</th>
+          <th>Subscrição</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Até 50 colaboradores</td>
+          <td>750€/mês</td>
+          <td>1.100€/mês</td>
+          <td class="sub">100€/mês</td>
+        </tr>
+        <tr>
+          <td>51 a 100 colaboradores</td>
+          <td>1.100€/mês</td>
+          <td>1.500€/mês</td>
+          <td class="sub">100€/mês</td>
+        </tr>
+        <tr>
+          <td>Acima de 101 colaboradores</td>
+          <td>Sob orçamento</td>
+          <td>Sob orçamento</td>
+          <td class="sub">100€/mês</td>
+        </tr>
+        <tr class="table-gap"><td colspan="4"></td></tr>
+        <tr><td colspan="4" class="table-section-header">Indústria Transformadora</td></tr>
+        <tr style="background: var(--verde); color: var(--branco);">
+          <th style="background:var(--verde); color: var(--branco); padding: 1rem 1.5rem; text-transform:uppercase; font-size:0.8rem; letter-spacing:0.06em;">Dimensão da empresa</th>
+          <th style="background:var(--verde); color: var(--branco); padding: 1rem 1.5rem; text-align:center; text-transform:uppercase; font-size:0.8rem; letter-spacing:0.06em;">Plano Base</th>
+          <th style="background:var(--verde); color: var(--branco); padding: 1rem 1.5rem; text-align:center; text-transform:uppercase; font-size:0.8rem; letter-spacing:0.06em;">Plano Premium</th>
+          <th style="background:var(--verde); color: var(--branco); padding: 1rem 1.5rem; text-align:center; text-transform:uppercase; font-size:0.8rem; letter-spacing:0.06em;">Subscrição</th>
+        </tr>
+        <tr>
+          <td>Até 50 colaboradores</td>
+          <td>1.250€/mês</td>
+          <td>1.750€/mês</td>
+          <td class="sub">100€/mês</td>
+        </tr>
+        <tr>
+          <td>51 a 100 colaboradores</td>
+          <td>1.750€/mês</td>
+          <td>2.250€/mês</td>
+          <td class="sub">100€/mês</td>
+        </tr>
+        <tr>
+          <td>Acima de 101 colaboradores</td>
+          <td>Sob orçamento</td>
+          <td>Sob orçamento</td>
+          <td class="sub">100€/mês</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- TESTEMUNHOS -->
+<section class="testemunhos" id="testemunhos">
+  <div class="testemunhos-header">
+    <div class="reveal">
+      <p class="section-label">O que dizem os nossos clientes</p>
+      <h2 class="section-title" style="color:var(--branco)">Resultados que<br><em>falam por si</em></h2>
+    </div>
+    <div class="reveal">
+      <p class="section-body" style="color:rgba(248,248,246,0.55)">Empresas de média dimensão que decidiram parar de ignorar o bem-estar das suas equipas — e que hoje têm os números para mostrar que valeu a pena.</p>
+    </div>
+  </div>
+  <div class="testemunhos-grid">
+    <div class="test-card reveal">
+      <p class="test-quote">"Sempre achei que programas de bem-estar eram para grandes multinacionais. A KATANA mostrou-me que estava completamente errado — e que o meu negócio estava a sangrar dinheiro por não ter isto implementado antes."</p>
+      <div class="test-author">
+        <div class="test-avatar">MF</div>
+        <div>
+          <div class="test-name">Miguel Ferreira</div>
+          <div class="test-role">CEO, Ferreira & Associados Logistics · 68 colaboradores</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal">
+      <p class="test-quote">"A parte que mais me surpreendeu foi a avaliação visual. Tínhamos colaboradores com problemas de visão que nunca tinham sido detetados. O impacto na produtividade foi imediato e mensurável."</p>
+      <div class="test-author">
+        <div class="test-avatar">SR</div>
+        <div>
+          <div class="test-name">Sandra Rodrigues</div>
+          <div class="test-role">Administradora, Tecnotextil Lda · 54 colaboradores</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card reveal">
+      <p class="test-quote">"Ficámos a saber por um cliente que iríamos ter uma inspeção da ACT. A KATANA tinha-nos posto em conformidade meses antes. Passámos na inspeção sem uma única não-conformidade. Não tem preço."</p>
+      <div class="test-author">
+        <div class="test-avatar">JC</div>
+        <div>
+          <div class="test-name">João Costa</div>
+          <div class="test-role">CEO, Costa Industrial Solutions · 83 colaboradores</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="processo">
+  <div class="reveal" style="text-align:center; max-width: 600px; margin: 0 auto 1rem;">
+    <p class="section-label">Como funciona</p>
+    <h2 class="section-title">Três passos para<br>uma empresa <em>diferente</em></h2>
+  </div>
+  <div class="processo-steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-dot"></div>
+      <div class="step-title">Diagnóstico inicial gratuito</div>
+      <div class="step-desc">A nossa equipa visita a sua empresa, avalia as condições atuais e apresenta um relatório preliminar sem qualquer compromisso.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-dot"></div>
+      <div class="step-title">Proposta personalizada</div>
+      <div class="step-desc">Com base no diagnóstico, desenhamos o plano mais adequado ao contexto, dimensão e orçamento da empresa. Sem soluções genéricas.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-dot"></div>
+      <div class="step-title">Implementação e acompanhamento</div>
+      <div class="step-desc">Arrancamos em menos de duas semanas e estamos contigo durante os 12 meses do programa, medindo resultados em cada etapa.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contacto">
+  <div>
+    <p class="section-label">Vamos começar</p>
+    <h2 class="section-title">O diagnóstico<br>é <em>gratuito.</em><br>O risco de não o fazer, não é.</h2>
+    <p class="section-body" style="margin-top:1.5rem">
+      Peça já o diagnóstico inicial sem compromisso. Em menos de 48 horas entramos em contacto para agendar uma visita à sua empresa.
+    </p>
+  </div>
+  <div class="cta-form reveal">
+    <div class="form-title">Pedir diagnóstico gratuito</div>
+    <div class="form-subtitle">Sem compromisso. Resposta em menos de 48h.</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" placeholder="O seu nome">
+      </div>
+      <div class="form-group">
+        <label>Empresa</label>
+        <input type="text" placeholder="Nome da empresa">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="email@empresa.pt">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nº de colaboradores</label>
+        <select>
+          <option>Até 20</option>
+          <option>20 a 50</option>
+          <option>51 a 100</option>
+          <option>Mais de 100</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Setor</label>
+        <select>
+          <option>Prestação de serviços</option>
+          <option>Indústria transformadora</option>
+          <option>Outro</option>
+        </select>
+      </div>
+    </div>
+    <button class="form-submit">Quero o diagnóstico gratuito →</button>
+    <p class="form-nota">Os dados fornecidos são tratados de forma confidencial e nunca partilhados com terceiros.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 KATANA SGPS. Todos os direitos reservados.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(26,26,26,0.08)' : 'none';
+  });
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const navMobile = document.getElementById('navMobile');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    navMobile.classList.toggle('open');
+  });
+
+  // Fechar menu mobile ao clicar num link
+  document.querySelectorAll('.nav-mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      navMobile.classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
